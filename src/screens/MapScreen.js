@@ -18,7 +18,7 @@ import { getMoonData } from "../lib/moon";
 import { MapCompass } from "../components/MapCompass";
 import MapView, { Marker, PROVIDER_DEFAULT, Polyline } from "react-native-maps";
 import { useBreadcrumbs } from "../hooks/useBreadcrumbs";
-//import { BoundariesOverlay } from "../components/BoundariesOverlay";
+
 
 export default function MapScreen() {
   const [region, setRegion] = useState({
@@ -27,9 +27,9 @@ export default function MapScreen() {
     latitudeDelta: 0.03,
     longitudeDelta: 0.03,
   });
-  const [status, setStatus] = useState<string>("…");
-  const mapRef = useRef<MapView>(null);
-  const [currentSpecies, setCurrentSpecies] = useState<Species>("other");
+  const [status, setStatus] = useState < string > "…";
+  const mapRef = useRef < MapView > null;
+  const [currentSpecies, setCurrentSpecies] = useState < Species > "other";
   const [moon, setMoon] = useState(() => getMoonData(new Date()));
 
   // coord panel state
@@ -38,9 +38,9 @@ export default function MapScreen() {
   const [lonText, setLonText] = useState("");
 
   // editor state
-  const [editPin, setEditPin] = useState<Pin | null>(null);
-  const [editSpecies, setEditSpecies] = useState<Species | null>(null);
-  const [editNote, setEditNote] = useState<string>("");
+  const [editPin, setEditPin] = (useState < Pin) | (null > null);
+  const [editSpecies, setEditSpecies] = (useState < Species) | (null > null);
+  const [editNote, setEditNote] = useState < string > "";
 
   const { tracking, points, distance, start, pause, resume, stop } =
     useBreadcrumbs({ mapRef, setStatus });
@@ -98,7 +98,7 @@ export default function MapScreen() {
     dropPinAt(lat, lon);
   }
 
-  function openEditor(p: Pin) {
+  function openEditor(p) {
     setEditPin(p);
     setEditSpecies(p.species);
     setEditNote(p.note ?? "");
